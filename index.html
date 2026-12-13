@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner — Turn-Based Tactics</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #141a16; color: #e8e3d5;
+         display: flex; flex-direction: column; align-items: center; padding: 14px; gap: 10px; }
+  h1 { margin: 2px 0 0; font-size: 28px; letter-spacing: .5px; }
+  h1 .sub { font-size: 14px; font-weight: 400; color: #b9b29c; display: block; text-align: center; }
+  #status { text-align: center; line-height: 1.5; font-size: 15px; }
+  #layout { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: flex-start; max-width: 1180px; }
+  canvas { border: 3px solid #3a4a3c; border-radius: 8px; max-width: 96vw; height: auto; cursor: pointer;
+           box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  #side { width: 300px; max-width: 96vw; display: flex; flex-direction: column; gap: 10px; }
+  .card { background: #1e2820; border: 1px solid #3a4a3c; border-radius: 8px; padding: 10px 12px; font-size: 14px; line-height: 1.5; }
+  #log { height: 190px; overflow-y: auto; font-size: 13px; }
+  #log div { padding: 1px 0; border-bottom: 1px dotted rgba(255,255,255,.07); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  button { background: #2f6fd0; color: #fff; border: 0; border-radius: 7px; padding: 9px 14px;
+           font-size: 15px; cursor: pointer; font-weight: 600; }
+  button:hover:not(:disabled) { filter: brightness(1.15); }
+  button:disabled { opacity: .4; cursor: default; }
+  #endBtn { background: #b3541e; font-size: 17px; padding: 11px 22px; }
+  .ghost { background: #33463a; }
+  input, select { background: #10160f; color: #e8e3d5; border: 1px solid #3a4a3c; border-radius: 6px; padding: 8px; font-size: 14px; }
+  label { font-size: 14px; display: inline-flex; gap: 5px; align-items: center; }
+  .legend { font-size: 13px; color: #c9c2ab; text-align: center; max-width: 860px; line-height: 1.6; }
+  code { background: #10160f; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>⚑ Ember Banner <span class="sub">turn-based tactics — cover, high ground, flanking, and a banner worth dying (a little) for</span></h1>
+<div id="status"></div>
+<div id="layout">
+  <canvas id="board" width="616" height="448"></canvas>
+  <div id="side">
+    <div class="card" id="unitCard"></div>
+    <div class="row">
+      <button id="abilityBtn">✦ Ability</button>
+      <button id="waitBtn" class="ghost">Wait</button>
+    </div>
+    <button id="endBtn">End turn ⏭</button>
+    <button id="nextBtn" style="display:none">▶ Next mission</button>
+    <div class="card" id="log"></div>
+  </div>
+</div>
+<div class="row">
+  <input id="seedInput" size="18" aria-label="seed">
+  <select id="missionSel" aria-label="mission">
+    <option value="0">1 · Embers at the Ford</option>
+    <option value="1">2 · The Banner Stone</option>
+    <option value="2">3 · Thieves in the Pines</option>
+    <option value="3">4 · Hold the Ruin</option>
+    <option value="4">5 · Cult of the Cinder</option>
+    <option value="5">6 · The Ash Warlord</option>
+  </select>
+  <button id="newBtn" class="ghost">⚔ New campaign</button>
+  <button id="skirmishBtn" class="ghost">Skirmish</button>
+  <button id="dailyBtn" class="ghost">📅 Daily</button>
+  <button id="autoBtn" class="ghost">🤖 Bot autoplay</button>
+  <button id="shareBtn" class="ghost">🔗 Share seed</button>
+  <label><input type="checkbox" id="fogChk"> 🌫 Fog of war</label>
+</div>
+<p class="legend">
+  <b>How to play:</b> click a blue hero (K Knight · A Archer · M Mage · C Cleric · R Rogue), then a blue tile to move
+  or a red-ringed enemy to attack. Each hero has <b>2 AP</b> — move + attack, double-move, or ability.
+  🌲 Forest &amp; ruins give cover, ⛰ hills extend ranged reach and accuracy, water blocks movement, ruins block shots.
+  Flank an enemy (ally on the far side) for bonus hit &amp; crit. Fallen heroes are <b>wounded</b> — they deploy next mission scarred at 55% HP. Keys: <code>Tab</code> next hero · <code>A</code> ability · <code>Space</code> wait · <code>E</code> end turn.
+  Same seed = same battle, everywhere — share the link and race the campaign.
+</p>
+<script type="module" src="game.js"></script>
+</body>
+</html>
